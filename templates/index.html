@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AgriSmart AI – Crop Prediction & Yield Optimization</title>
+  <meta name="description" content="AI-powered smart agriculture system for crop prediction and yield optimization using Decision Tree, SVM, K-Means and LWR models."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav class="navbar hidden" id="mainNav">
+  <div class="nav-container container">
+    <div class="nav-brand">🌱 AgriSmart AI</div>
+    <div class="nav-links">
+      <a href="#" class="nav-link active" onclick="switchTab(event, 'home')">Home</a>
+      <a href="#" class="nav-link" onclick="switchTab(event, 'history')">History</a>
+      <a href="#" class="nav-link" onclick="switchTab(event, 'about')">About</a>
+      <a href="#" class="nav-link" onclick="switchTab(event, 'profile')">Profile</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── AUTH SECTION ── -->
+<div id="authSection" class="page-section active container" style="padding: 100px 0; max-width: 500px;">
+  <div class="predict-card" style="text-align: center;">
+    <h2 style="font-family: var(--font-head); font-size: 2rem; margin-bottom: 20px;">Welcome to AgriSmart AI</h2>
+    
+    <div id="loginForm">
+      <h3 style="margin-bottom: 15px;">Login</h3>
+      <div class="field-group" style="margin-bottom: 15px; text-align: left;">
+        <label>Username</label>
+        <input type="text" id="loginUser" style="width:100%; padding: 10px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: var(--radius-sm); color: white;" />
+      </div>
+      <div class="field-group" style="margin-bottom: 20px; text-align: left;">
+        <label>Password</label>
+        <input type="password" id="loginPass" style="width:100%; padding: 10px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: var(--radius-sm); color: white;" />
+      </div>
+      <button class="predict-btn" onclick="handleLogin()">Login</button>
+      <p style="margin-top: 15px; color: var(--text-secondary);">Don't have an account? <a href="#" onclick="toggleAuth(event)" style="color: var(--cyan);">Sign Up</a></p>
+    </div>
+
+    <div id="registerForm" class="hidden">
+      <h3 style="margin-bottom: 15px;">Sign Up</h3>
+      <div class="field-group" style="margin-bottom: 15px; text-align: left;">
+        <label>Username</label>
+        <input type="text" id="regUser" style="width:100%; padding: 10px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: var(--radius-sm); color: white;" />
+      </div>
+      <div class="field-group" style="margin-bottom: 20px; text-align: left;">
+        <label>Password</label>
+        <input type="password" id="regPass" style="width:100%; padding: 10px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: var(--radius-sm); color: white;" />
+      </div>
+      <button class="predict-btn" onclick="handleRegister()">Register</button>
+      <p style="margin-top: 15px; color: var(--text-secondary);">Already have an account? <a href="#" onclick="toggleAuth(event)" style="color: var(--cyan);">Login</a></p>
+    </div>
+  </div>
+</div>
+
+<div id="homeSection" class="page-section hidden">
+
+<!-- ── HERO HEADER ── -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="pulse-dot"></span>
+      <span>AI-Powered Agriculture System</span>
+    </div>
+    <h1>🌱 AgriSmart <span class="gradient-text">AI</span></h1>
+    <p class="hero-sub">Crop Prediction &amp; Yield Optimization using 4 Machine Learning Models</p>
+    <div class="hero-models">
+      <span class="model-badge dt">Decision Tree</span>
+      <span class="model-badge svm">SVM (RBF)</span>
+      <span class="model-badge km">K-Means</span>
+      <span class="model-badge lwr">LWR</span>
+    </div>
+  </div>
+</header>
+
+<!-- ── MODEL RESULTS BANNER ── -->
+<section class="results-banner" id="resultsBanner">
+  <div class="container">
+    <div class="banner-title">
+      <h2>📊 Model Performance Comparison</h2>
+      <p>All four models trained and evaluated – see who wins!</p>
+    </div>
+    <div class="model-cards" id="modelCards">
+      <!-- populated by JS -->
+    </div>
+    <div class="winner-box" id="winnerBox">
+      <!-- populated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ── CHARTS SECTION ── -->
+<section class="charts-section container">
+  <h2 class="section-title">📈 Training Visualizations</h2>
+  <div class="charts-grid">
+    <div class="chart-card">
+      <h3>Accuracy Comparison</h3>
+      <img id="chartComparison" src="/images/model_comparison.png" alt="Model Comparison" loading="lazy"/>
+    </div>
+    <div class="chart-card">
+      <h3>K-Means Cluster Analysis</h3>
+      <img id="chartCluster" src="/images/cluster_analysis.png" alt="Cluster Analysis" loading="lazy"/>
+    </div>
+    <div class="chart-card">
+      <h3>Confusion Matrix</h3>
+      <img id="chartCM" src="/images/confusion_matrix.png" alt="Confusion Matrix" loading="lazy"/>
+    </div>
+    <div class="chart-card">
+      <h3>LWR – Actual vs Predicted Yield</h3>
+      <img id="chartLWR" src="/images/lwr_actual_vs_pred.png" alt="LWR Chart" loading="lazy"/>
+    </div>
+  </div>
+</section>
+
+<!-- ── PREDICTION FORM ── -->
+<section class="predict-section container" id="predictSection">
+  <div class="predict-card">
+    <div class="predict-header">
+      <h2>🔍 Predict Your Crop</h2>
+      <p>Enter your field conditions and let AI recommend the best crop with yield estimate</p>
+    </div>
+
+    <form id="predictForm" novalidate>
+      <div class="form-grid">
+
+        <!-- Soil Type -->
+        <div class="field-group">
+          <label for="soilType">🪨 Soil Type</label>
+          <select id="soilType" name="soil_type" required>
+            <option value="">-- Select Soil Type --</option>
+            <option value="Black Soil">Black Soil</option>
+            <option value="Clay">Clay</option>
+            <option value="Loam">Loam</option>
+            <option value="Sandy Loam">Sandy Loam</option>
+            <option value="Silt">Silt</option>
+          </select>
+        </div>
+
+        <!-- pH -->
+        <div class="field-group">
+          <label for="ph">⚗️ pH Value <span class="range-hint">(4.0 – 9.0)</span></label>
+          <div class="slider-wrap">
+            <input type="range" id="phSlider" min="4.0" max="9.0" step="0.1" value="6.5"
+                   oninput="syncInput('phSlider','ph')"/>
+            <input type="number" id="ph" name="ph" min="4.0" max="9.0" step="0.1" value="6.5"
+                   oninput="syncSlider('ph','phSlider')" required/>
+          </div>
+        </div>
+
+        <!-- Rainfall -->
+        <div class="field-group">
+          <label for="rainfall">🌧️ Rainfall <span class="range-hint">(mm/year)</span></label>
+          <div class="slider-wrap">
+            <input type="range" id="rainfallSlider" min="10" max="400" step="1" value="120"
+                   oninput="syncInput('rainfallSlider','rainfall')"/>
+            <input type="number" id="rainfall" name="rainfall" min="10" max="400" step="1" value="120"
+                   oninput="syncSlider('rainfall','rainfallSlider')" required/>
+          </div>
+        </div>
+
+        <!-- Temperature -->
+        <div class="field-group">
+          <label for="temperature">🌡️ Temperature <span class="range-hint">(°C)</span></label>
+          <div class="slider-wrap">
+            <input type="range" id="tempSlider" min="5" max="45" step="0.5" value="25"
+                   oninput="syncInput('tempSlider','temperature')"/>
+            <input type="number" id="temperature" name="temperature" min="5" max="45" step="0.5" value="25"
+                   oninput="syncSlider('temperature','tempSlider')" required/>
+          </div>
+        </div>
+
+        <!-- Humidity -->
+        <div class="field-group">
+          <label for="humidity">💧 Humidity <span class="range-hint">(%)</span></label>
+          <div class="slider-wrap">
+            <input type="range" id="humidSlider" min="10" max="100" step="1" value="65"
+                   oninput="syncInput('humidSlider','humidity')"/>
+            <input type="number" id="humidity" name="humidity" min="10" max="100" step="1" value="65"
+                   oninput="syncSlider('humidity','humidSlider')" required/>
+          </div>
+        </div>
+
+        <!-- Land Area -->
+        <div class="field-group">
+          <label for="landArea">🗺️ Land Area <span class="range-hint">(hectares)</span></label>
+          <div class="slider-wrap">
+            <input type="range" id="landSlider" min="0.5" max="100" step="0.5" value="10"
+                   oninput="syncInput('landSlider','landArea')"/>
+            <input type="number" id="landArea" name="land_area" min="0.5" max="100" step="0.5" value="10"
+                   oninput="syncSlider('landArea','landSlider')" required/>
+          </div>
+        </div>
+
+      </div><!-- end form-grid -->
+
+      <!-- Quick presets -->
+      <div class="presets">
+        <span class="preset-label">Quick Presets:</span>
+        <button type="button" class="preset-btn" onclick="loadPreset('rice')">🌾 Rice Field</button>
+        <button type="button" class="preset-btn" onclick="loadPreset('cotton')">🌸 Cotton Field</button>
+        <button type="button" class="preset-btn" onclick="loadPreset('coffee')">☕ Coffee Estate</button>
+        <button type="button" class="preset-btn" onclick="loadPreset('banana')">🍌 Banana Farm</button>
+      </div>
+
+      <button type="submit" class="predict-btn" id="predictBtn">
+        <span class="btn-icon">🔮</span>
+        <span class="btn-text">Predict Crop &amp; Yield</span>
+        <span class="btn-loader hidden" id="btnLoader">⟳</span>
+      </button>
+    </form>
+  </div><!-- end predict-card -->
+
+  <!-- ── RESULTS PANEL ── -->
+  <div class="results-panel hidden" id="resultsPanel">
+
+    <!-- Top 3 Crops -->
+    <div class="result-section">
+      <h3>🏆 Top 3 Recommended Crops</h3>
+      <div class="crop-cards" id="cropCards"></div>
+    </div>
+
+    <!-- Yield & Profit -->
+    <div class="result-section">
+      <h3>📦 Yield &amp; Profit Estimate</h3>
+      <div class="yield-grid" id="yieldGrid"></div>
+    </div>
+
+    <!-- Field Summary -->
+    <div class="result-section">
+      <h3>🌐 Field Analysis Summary</h3>
+      <div class="summary-grid" id="summaryGrid"></div>
+    </div>
+
+    <!-- Best model info -->
+    <div class="model-info-box" id="modelInfoBox"></div>
+
+  </div><!-- end results-panel -->
+
+</section>
+</div> <!-- END homeSection -->
+
+<!-- ── HISTORY SECTION ── -->
+<div id="historySection" class="page-section hidden container" style="padding: 100px 0;">
+  <h2 class="section-title">🕒 Prediction History</h2>
+  <div class="predict-card">
+    <div style="overflow-x: auto;">
+      <table class="history-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Soil</th>
+            <th>pH</th>
+            <th>Rain (mm)</th>
+            <th>Temp (°C)</th>
+            <th>Predicted Crop</th>
+            <th>Yield (t/ha)</th>
+            <th>Profit (₹)</th>
+          </tr>
+        </thead>
+        <tbody id="historyBody">
+          <tr><td colspan="8" style="text-align:center">Loading history...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ── ABOUT SECTION ── -->
+<div id="aboutSection" class="page-section hidden container" style="padding: 100px 0;">
+  <h2 class="section-title">ℹ️ About AgriSmart AI</h2>
+  <div class="predict-card about-card">
+    <h3>Empowering Farmers with AI</h3>
+    <p>AgriSmart AI is an intelligent agricultural recommendation system built using advanced Machine Learning algorithms.</p>
+    <p>It utilizes four distinct models:</p>
+    <ul>
+      <li><strong>Decision Tree:</strong> Provides interpretable classification logic for crop recommendations.</li>
+      <li><strong>SVM (RBF Kernel):</strong> Handles complex, non-linear relationships in agricultural data.</li>
+      <li><strong>K-Means Clustering:</strong> Groups similar environmental conditions to enhance feature representation.</li>
+      <li><strong>Locally Weighted Regression (LWR):</strong> Predicts crop yield dynamically based on highly localized data.</li>
+    </ul>
+    <p>By integrating these models, AgriSmart AI provides robust, reliable, and actionable insights to help farmers optimize their crop selection and maximize profitability.</p>
+  </div>
+</div>
+
+<!-- ── PROFILE SECTION ── -->
+<div id="profileSection" class="page-section hidden container" style="padding: 100px 0;">
+  <h2 class="section-title">👤 Your Profile</h2>
+  <div class="predict-card profile-card" style="max-width: 600px; margin: 0 auto;">
+    <div style="display: flex; gap: 20px; align-items: center; margin-bottom: 30px;">
+      <div style="font-size: 4rem; background: rgba(99,102,241,0.15); border-radius: 50%; width: 100px; height: 100px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(99,102,241,0.4);">👨‍🌾</div>
+      <div>
+        <h3 id="profUsernameDisplay" style="font-size: 1.5rem; margin-bottom: 5px;">Farmer</h3>
+        <p style="color: var(--text-secondary);">Joined: <span id="profJoinedDisplay"></span></p>
+      </div>
+    </div>
+    <div style="display: grid; gap: 15px; text-align: left;">
+      <div class="field-group">
+        <label>Location</label>
+        <input type="text" id="profLocation" style="width:100%; padding: 10px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: var(--radius-sm); color: white;" />
+      </div>
+      <div class="field-group">
+        <label>Total Farm Area (Hectares)</label>
+        <input type="number" step="0.1" id="profArea" style="width:100%; padding: 10px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: var(--radius-sm); color: white;" />
+      </div>
+      <div class="field-group">
+        <label>Primary Soil Type</label>
+        <select id="profSoil" style="width:100%; padding: 10px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: var(--radius-sm); color: white;">
+          <option value="Black Soil">Black Soil</option>
+          <option value="Clay">Clay</option>
+          <option value="Loam">Loam</option>
+          <option value="Sandy Loam">Sandy Loam</option>
+          <option value="Silt">Silt</option>
+        </select>
+      </div>
+    </div>
+    <div style="margin-top: 30px; display: flex; gap: 10px;">
+      <button class="predict-btn" onclick="saveProfile()" style="padding: 12px 24px; font-size: 1rem;">Save Profile</button>
+      <button class="preset-btn" onclick="logout()" style="color: var(--rose); border-color: var(--rose); padding: 12px 24px;">Logout</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer class="footer">
+  <div class="container">
+    <p>🌱 AgriSmart AI &nbsp;|&nbsp; 4 ML Models: Decision Tree · SVM · K-Means · LWR &nbsp;|&nbsp; Built with Flask + Python</p>
+  </div>
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
